@@ -3,11 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-    <title>Otávio Katibe - Portfólio</title>
-    <meta name="description" content="Portfólio de Otávio Katibe, estudante de Engenharia da Computação. Veja meus projetos, habilidades e entre em contato.">
-    <meta property="og:title" content="Portfólio Otávio Katibe">
-    <meta property="og:description" content="Projetos, habilidades e contato de Otávio Katibe.">
+    <title>Otávio Katibe - Engenheiro de Computação | Portfolio</title>
+    <meta name="description" content="Otavio Katibe - Bolsista ISI-SAS | Engenharia de Computação SENAI CIMATEC. Especialista em Node.js, Python, React, Clean Architecture. Projetos fullstack com foco em qualidade e performance.">
+    <meta name="keywords" content="Otavio Katibe, Engenharia Computação, Node.js, Python, React, Clean Architecture, SENAI CIMATEC, ISI-SAS, Backend Developer, Fullstack">
+    <meta name="author" content="Otavio Katibe">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://github.com/otvkatibe/Portfolio_otv">
+    <meta property="og:title" content="Otávio Katibe - Engenheiro de Computação | Portfolio">
+    <meta property="og:description" content="Bolsista ISI-SAS | Especialista em Node.js, Python, React e Clean Architecture">
+    <meta property="og:image" content="https://github.com/otvkatibe.png">
+    <meta property="og:locale" content="pt_BR">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://github.com/otvkatibe/Portfolio_otv">
+    <meta property="twitter:title" content="Otávio Katibe - Engenheiro de Computação">
+    <meta property="twitter:description" content="Bolsista ISI-SAS | Especialista em Node.js, Python, React e Clean Architecture">
+    <meta property="twitter:image" content="https://github.com/otvkatibe.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>👨‍💻</text></svg>">
+    
+    <!-- Preload recursos críticos -->
+    <link rel="preload" href="styles.css" as="style">
+    <link rel="preload" href="script.js" as="script">
+    
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Otavio Katibe",
+      "jobTitle": "Engenheiro de Computação - Bolsista ISI-SAS",
+      "url": "https://github.com/otvkatibe/Portfolio_otv",
+      "sameAs": [
+        "https://github.com/otvkatibe",
+        "https://linkedin.com/in/otavio-katibe",
+        "https://www.instagram.com/katibeotavio"
+      ],
+      "alumniOf": {
+        "@type": "EducationalOrganization",
+        "name": "SENAI CIMATEC"
+      },
+      "knowsAbout": [
+        "Node.js", "Python", "React", "TypeScript", "Clean Architecture",
+        "PostgreSQL", "MongoDB", "Redis", "Docker", "AWS"
+      ]
+    }
+    </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +61,9 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+    
     <header id="home">
         <div class="hero-bg"></div>
         <div class="header-content">
@@ -79,14 +128,13 @@
                 <div class="about-content">
                     <div class="about-text">
                         <p class="intro-text">
-                            Olá! Sou Otávio Katibe, estudante de Engenharia da Computação na universidade Senai Cimatec. 
-                            Tenho paixão por tecnologia e desenvolvimento de software, sempre buscando aprender novas 
-                            tecnologias e enfrentar desafios que me permitam crescer profissionalmente.
+                            Sou estudante de <strong>Engenharia de Computação no SENAI CIMATEC</strong>, focado em preencher a lacuna entre a teoria acadêmica e o desenvolvimento de software real.
                         </p>
                         <p>
-                            Meu foco está em aplicar os conhecimentos adquiridos em sala de aula em projetos práticos, 
-                            desenvolvendo soluções criativas e eficientes. Estou sempre em busca de oportunidades para 
-                            expandir meus conhecimentos e contribuir com projetos inovadores.
+                            Minha jornada técnica vai além de frameworks; interesso-me profundamente pelos fundamentos da Ciência da Computação, desde <strong>Teoria dos Compiladores</strong> e <strong>Estruturas de Dados</strong>. Atualmente, atuo como <strong>bolsista de Iniciação Tecnológica (ISI-SAS)</strong>, onde aplico esses conceitos na otimização de processos.
+                        </p>
+                        <p>
+                            No meu GitHub, você verá minha evolução: de algoritmos em <strong>C/C++</strong> e POO pura em <strong>Java</strong>, até arquiteturas modernas de backend com <strong>Node.js</strong> e <strong>Python</strong>, sempre buscando aplicar <strong>Clean Architecture</strong> e boas práticas de engenharia.
                         </p>
                         <div class="about-highlights">
                             <div class="highlight-item">
@@ -109,35 +157,117 @@
                             <div class="skill-category">
                                 <h4>Linguagens</h4>
                                 <div class="skills-list">
-                                    <span class="skill-tag">C & C++</span>
-                                    <span class="skill-tag">JavaScript + Typescript</span>
-                                    <span class="skill-tag">SQL: POSTGRES + MYSQL</span>
-                                    <span class="skill-tag">NOSQL: MONGODB</span>
+                                    <span class="skill-tag">TypeScript</span>
+                                    <span class="skill-tag">JavaScript</span>
+                                    <span class="skill-tag">Python</span>
+                                    <span class="skill-tag">Java</span>
+                                    <span class="skill-tag">C/C++</span>
+                                    <span class="skill-tag">Bash</span>
+                                </div>
+                            </div>
+                            <div class="skill-category">
+                                <h4>Backend & API</h4>
+                                <div class="skills-list">
+                                    <span class="skill-tag">Node.js</span>
+                                    <span class="skill-tag">Express.js</span>
+                                    <span class="skill-tag">FastAPI</span>
+                                    <span class="skill-tag">JWT</span>
+                                    <span class="skill-tag">Swagger</span>
+                                </div>
+                            </div>
+                            <div class="skill-category">
+                                <h4>Bancos de Dados</h4>
+                                <div class="skills-list">
+                                    <span class="skill-tag">PostgreSQL</span>
+                                    <span class="skill-tag">MongoDB</span>
+                                    <span class="skill-tag">Redis</span>
+                                    <span class="skill-tag">Prisma</span>
+                                    <span class="skill-tag">Mongoose</span>
+                                    <span class="skill-tag">SQLAlchemy</span>
                                 </div>
                             </div>
                             <div class="skill-category">
                                 <h4>Frontend</h4>
                                 <div class="skills-list">
+                                    <span class="skill-tag">React</span>
+                                    <span class="skill-tag">TailwindCSS</span>
+                                    <span class="skill-tag">Vite</span>
                                     <span class="skill-tag">HTML5</span>
                                     <span class="skill-tag">CSS3</span>
-                                    <span class="skill-tag">TailwindCss</span>
-                                    <span class="skill-tag">React</span>
-                                    <span class="skill-tag">Vite</span>
                                 </div>
                             </div>
                             <div class="skill-category">
-                                <h4>Ferramentas</h4>
+                                <h4>Testes & Qualidade</h4>
                                 <div class="skills-list">
-                                    <span class="skill-tag">Git + GitHub</span>
-                                    <span class="skill-tag">VS Code</span>
-                                    <span class="skill-tag">Vercel</span>
-                                    <span class="skill-tag">Postman</span>
-                                    <span class="skill-tag">Figma</span>
-                                    <span class="skill-tag">Swagger</span>
                                     <span class="skill-tag">Jest</span>
+                                    <span class="skill-tag">Pytest</span>
+                                    <span class="skill-tag">Zod</span>
+                                    <span class="skill-tag">Winston</span>
+                                    <span class="skill-tag">Supertest</span>
+                                </div>
+                            </div>
+                            <div class="skill-category">
+                                <h4>DevOps & Cloud</h4>
+                                <div class="skills-list">
+                                    <span class="skill-tag">Docker</span>
+                                    <span class="skill-tag">AWS</span>
+                                    <span class="skill-tag">GitHub Actions</span>
+                                    <span class="skill-tag">Vercel</span>
+                                    <span class="skill-tag">Git</span>
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </div>
+                
+                <!-- GitHub Stats -->
+                <div class="github-stats-section">
+                    <h3>Atividade no GitHub</h3>
+                    <div class="github-stats">
+                        <!-- GitHub Profile Trophy -->
+                        <div class="github-trophy">
+                            <img src="https://github-profile-trophy.vercel.app/?username=otvkatibe&theme=radical&no-frame=true&no-bg=true&column=4&margin-w=15" alt="GitHub Trophies" loading="lazy" onerror="this.style.display='none'">
+                        </div>
+                        <!-- Stats com fallback -->
+                        <div class="stats-grid">
+                            <a href="https://github.com/otvkatibe" target="_blank" rel="noopener noreferrer" class="stat-card">
+                                <div class="stat-icon"><i class="fab fa-github"></i></div>
+                                <div class="stat-info">
+                                    <h4>Perfil GitHub</h4>
+                                    <p>@otvkatibe</p>
+                                </div>
+                            </a>
+                            <a href="https://github.com/otvkatibe?tab=repositories" target="_blank" rel="noopener noreferrer" class="stat-card">
+                                <div class="stat-icon"><i class="fas fa-code-branch"></i></div>
+                                <div class="stat-info">
+                                    <h4>Repositórios</h4>
+                                    <p>Projetos públicos</p>
+                                </div>
+                            </a>
+                            <a href="https://github.com/otvkatibe?tab=repositories&language=typescript" target="_blank" rel="noopener noreferrer" class="stat-card">
+                                <div class="stat-icon"><i class="fas fa-laptop-code"></i></div>
+                                <div class="stat-info">
+                                    <h4>Linguagens</h4>
+                                    <p>TS, Python, Java, C++</p>
+                                </div>
+                            </a>
+                            <a href="https://github.com/otvkatibe?tab=stars" target="_blank" rel="noopener noreferrer" class="stat-card">
+                                <div class="stat-icon"><i class="fas fa-star"></i></div>
+                                <div class="stat-info">
+                                    <h4>Contribuições</h4>
+                                    <p>Clean Code & Best Practices</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Badges de Tecnologias -->
+                    <div class="tech-badges">
+                        <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js">
+                        <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+                        <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React">
+                        <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+                        <img src="https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">
+                        <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
                     </div>
                 </div>
             </div>
@@ -150,12 +280,62 @@
                     <div class="timeline-item">
                         <div class="timeline-marker"></div>
                         <div class="timeline-content">
-                            <h3>Engenharia da Computação</h3>
-                            <h4>Senai Cimatec</h4>
-                            <span class="timeline-date">2022 - Presente</span>
-                            <p>Cursando Engenharia da Computação com foco em desenvolvimento de software, 
-                               estruturas de dados, algoritmos e programação orientada a objetos.</p>
+                            <h3>Bolsista de Iniciação Tecnológica (ISI-SAS)</h3>
+                            <h4>SENAI CIMATEC</h4>
+                            <span class="timeline-date">Presente</span>
+                            <p>Aplicação de conceitos avançados de Ciência da Computação na otimização de processos, 
+                               incluindo Teoria dos Compiladores, Estruturas de Dados e Clean Architecture.</p>
                         </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h3>Engenharia da Computação</h3>
+                            <h4>SENAI CIMATEC</h4>
+                            <span class="timeline-date">2022 - Presente</span>
+                            <p>Formação completa em Ciência da Computação, desde fundamentos em C/C++ e Java até 
+                               arquiteturas modernas com Node.js e Python. Foco em Clean Architecture e boas práticas de engenharia de software.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="achievements">
+            <div class="container">
+                <h2 class="section-title">Certificações & Conquistas</h2>
+                <div class="achievements-grid">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h3>Bolsista ISI-SAS</h3>
+                        <p>Instituto SENAI de Sistemas Avançados de Saúde</p>
+                        <span class="achievement-date">SENAI CIMATEC</span>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Clean Architecture</h3>
+                        <p>Implementação de arquiteturas escaláveis e manuteníveis em projetos reais</p>
+                        <span class="achievement-date">Projetos Práticos</span>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3>Engenharia de Dados</h3>
+                        <p>Domínio em SQL, NoSQL e otimização de queries para alta performance</p>
+                        <span class="achievement-date">PostgreSQL, MongoDB, Redis</span>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3>DevOps & CI/CD</h3>
+                        <p>Automação de deploys, containerização com Docker e pipelines de teste</p>
+                        <span class="achievement-date">GitHub Actions, AWS</span>
                     </div>
                 </div>
             </div>
@@ -193,8 +373,8 @@
                                 </div>
                                 <div class="contact-details">
                                     <h4>Email</h4>
-                                    <a href="mailto:otavio.katibe@aln.senaicimatec.edu.br">
-                                        otavio.katibe@aln.senaicimatec.edu.br
+                                    <a href="mailto:otaviokatibe@gmail.com">
+                                        otaviokatibe@gmail.com
                                     </a>
                                 </div>
                             </div>
@@ -218,12 +398,26 @@
                                     </a>
                                 </div>
                             </div>
+                            <div class="contact-method">
+                                <div class="contact-icon">
+                                    <i class="fab fa-linkedin"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h4>LinkedIn</h4>
+                                    <a href="https://linkedin.com/in/otavio-katibe" target="_blank" rel="noopener noreferrer">
+                                        linkedin.com/in/otavio-katibe
+                                    </a>
+                                </div>
+                            </div>
                         </div>
                         <div class="social-links">
                             <a href="https://github.com/otvkatibe" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                                 <i class="fab fa-github"></i>
                             </a>
-                            <a href="https://www.instagram.com/otvkatibe" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <a href="https://linkedin.com/in/otavio-katibe" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="https://www.instagram.com/katibeotavio" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                                 <i class="fab fa-instagram"></i>
                             </a>
                         </div>
@@ -281,7 +475,10 @@
                         <a href="https://github.com/otvkatibe" target="_blank" rel="noopener noreferrer">
                             <i class="fab fa-github"></i>
                         </a>
-                        <a href="https://www.instagram.com/otvkatibe" target="_blank" rel="noopener noreferrer">
+                        <a href="https://linkedin.com/in/otavio-katibe" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="https://www.instagram.com/katibeotavio" target="_blank" rel="noopener noreferrer">
                             <i class="fab fa-instagram"></i>
                         </a>
                     </div>
