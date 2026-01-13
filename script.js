@@ -2,39 +2,47 @@ const portfolioData = {
     projects: [
         {
             id: 1,
-            title: "Gerador de Ticket",
-            description: "Aplicação web para geração de tickets de eventos desenvolvida como atividade pontuada em Desenvolvimento Fullstack. Interface moderna e responsiva com funcionalidades de customização.",
-            link: "https://github.com/otvkatibe/ticket",
-            demo: "https://ticket-one-amber.vercel.app/",
-            tags: ["JavaScript", "HTML", "CSS", "Web"],
-            category: "web"
+            title: "Finances API Service",
+            description: "Sistema financeiro desenvolvido com arquitetura de referência para alta performance. Implementação robusta de Cache com Redis, agendamento de tarefas (Cron Jobs) e logs estruturados via Winston. Validação estrita com Zod, Rate Limiting distribuído e autenticação JWT. Suíte de testes E2E e unitários com Jest/Supertest e pipeline de CI/CD.",
+            link: "https://github.com/otvkatibe/finances-backend-api",
+            demo: "",
+            image: "https://raw.githubusercontent.com/otvkatibe/finances-backend-api/main/preview.png",
+            tags: ["Node.js", "Redis", "JWT", "Zod", "Jest", "CI/CD"],
+            category: "fullstack",
+            stats: { stars: "⭐", tech: "Backend" }
         },
         {
             id: 2,
-            title: "Calculadora de Idade",
-            description: "Calculadora interativa que calcula a idade exata em anos, meses e dias. Desenvolvida com foco em UX/UI moderno e validação de dados robusta.",
-            link: "https://github.com/otvkatibe/calculadora",
-            demo: "https://calculadora-puce-rho.vercel.app/",
-            tags: ["JavaScript", "HTML", "CSS", "Web"],
-            category: "web"
+            title: "Workout Tracker Ecosystem",
+            description: "Plataforma completa para gestão de treinos, demonstrando domínio full-stack. Interface reativa moderna construída com React, Vite e TailwindCSS. API RESTful escalável (Node.js) utilizando PostgreSQL e Sequelize. Ambiente containerizado com Docker Compose, focado em integridade relacional.",
+            link: "https://github.com/otvkatibe/workout-tracker-client",
+            demo: "",
+            image: "https://raw.githubusercontent.com/otvkatibe/workout-tracker-client/main/preview.png",
+            tags: ["React", "Node.js", "PostgreSQL", "Docker", "TailwindCSS"],
+            category: "fullstack",
+            stats: { stars: "⭐", tech: "Fullstack" }
+        },
+        {
+            id: 3,
+            title: "Riot Games Ecosystem",
+            description: "Ecossistema que consome e processa dados da API da Riot Games. SPA focada em UX para visualização de dados de jogadores. Serviço especializado na otimização de leitura e persistência em banco NoSQL (MongoDB) e integração resiliente de APIs da Riot.",
+            link: "https://github.com/otvkatibe/riot-frontend-tcss",
+            demo: "https://riot-frontend-tcss.vercel.app/",
+            image: "https://raw.githubusercontent.com/otvkatibe/riot-frontend-tcss/main/preview.png",
+            tags: ["React", "Node.js", "MongoDB", "API"],
+            category: "fullstack",
+            stats: { stars: "⭐", tech: "Fullstack" }
         },
         {
             id: 4,
-            title: "Riot - LoL Stats",
-            description: "Aplicação fullstack para visualização de estatísticas de League of Legends. Desenvolvida em equipe usando React + Vite no frontend e integração com API da Riot Games.",
-            link: "https://github.com/otvkatibe/riot-frontend",
-            demo: "https://riot-frontend-tcss.vercel.app/",
-            tags: ["React", "Vite", "API", "JavaScript"],
-            category: "web"
-        },
-        {
-            id: 6,
-            title: "Crud Autenticado MongoDB",
-            description: "API RESTful robusta desenvolvida em Node.js com Express, incluindo autenticação JWT, validação de dados e documentação completa com Swagger.",
-            link: "https://github.com/otvkatibe/CRUD-autenticado-mongodb",
-            demo: "https://crud-area-login-cadastro.vercel.app/login",
-            tags: ["Node.js", "Express", "JWT", "MongoDB"],
-            category: "web"
+            title: "PetroBahia: Architecture Reference",
+            description: "Prova de conceito de excelência técnica em Python aplicada ao setor de energia. Clean Architecture pura, isolando o domínio da infraestrutura. Uso rigoroso de Type Hints, Pytest para cobertura de testes e princípios SOLID.",
+            link: "https://github.com/otvkatibe/python-clean-arch-reference",
+            demo: "",
+            image: "https://raw.githubusercontent.com/otvkatibe/python-clean-arch-reference/main/preview.png",
+            tags: ["Python", "FastAPI", "Clean Architecture", "Pytest", "SOLID"],
+            category: "fullstack",
+            stats: { stars: "⭐", tech: "Backend" }
         }
     ],
     socialLinks: [
@@ -42,6 +50,11 @@ const portfolioData = {
             icon: "fab fa-github", 
             url: "https://github.com/otvkatibe",
             label: "GitHub"
+        },
+        { 
+            icon: "fab fa-linkedin", 
+            url: "https://linkedin.com/in/otavio-katibe",
+            label: "LinkedIn"
         },
         { 
             icon: "fab fa-instagram", 
@@ -142,27 +155,38 @@ const projectManager = {
         projectElement.setAttribute('data-category', project.category);
         
         const demoLink = project.demo ? 
-            `<a href="${project.demo}" class="btn" target="_blank" rel="noopener noreferrer">
+            `<a href="${project.demo}" class="btn" target="_blank" rel="noopener noreferrer" onclick="analytics.trackProjectClick('${project.title}', '${project.demo}')">
                 <i class="fas fa-external-link-alt"></i> Ver Demo
             </a>` : '';
         
         const githubLink = project.link ? 
-            `<a href="${project.link}" class="btn" target="_blank" rel="noopener noreferrer">
+            `<a href="${project.link}" class="btn" target="_blank" rel="noopener noreferrer" onclick="analytics.trackProjectClick('${project.title}', '${project.link}')">
                 <i class="fab fa-github"></i> Código
             </a>` : '';
 
         const tags = project.tags.map(tag => 
             `<span class="portfolio-tag">${tag}</span>`
         ).join('');
+        
+        // Stats do projeto (se disponível)
+        const stats = project.stats ? 
+            `<div class="project-stats">
+                <span>${project.stats.stars}</span>
+                <span>${project.stats.tech}</span>
+            </div>` : '';
+
+        // Usar data-src para lazy loading
+        const imageAttr = project.image ? `data-src="${project.image}"` : '';
 
         projectElement.innerHTML = `
-            <div class="portfolio-img" style="background-image: url('${project.image}')">
+            <div class="portfolio-img" ${imageAttr}>
                 <div class="portfolio-overlay">
                     <div class="portfolio-actions">
                         ${demoLink}
                         ${githubLink}
                     </div>
                 </div>
+                ${stats}
             </div>
             <div class="portfolio-content">
                 <h3 class="portfolio-title">${project.title}</h3>
@@ -648,6 +672,8 @@ class PortfolioApp {
             formManager.init();
             animationManager.init();
             performanceManager.init();
+            scrollProgress.init(); // Nova funcionalidade
+            lazyLoading.init(); // Nova funcionalidade
             
             // Carregar conteúdo
             this.loadContent();
@@ -711,6 +737,72 @@ class PortfolioApp {
         }
     }
 }
+
+// Scroll Progress Bar
+const scrollProgress = {
+    init() {
+        const progressBar = document.getElementById('scrollProgress');
+        if (!progressBar) return;
+
+        const updateProgress = utils.debounce(() => {
+            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.pageYOffset / windowHeight) * 100;
+            progressBar.style.width = `${scrolled}%`;
+        }, 10);
+
+        window.addEventListener('scroll', updateProgress);
+        updateProgress(); // Inicializar
+    }
+};
+
+// Lazy Loading de Imagens
+const lazyLoading = {
+    init() {
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    const src = img.dataset.src || img.getAttribute('data-src');
+                    
+                    if (src && src !== 'undefined' && src !== '') {
+                        // Para elementos img
+                        if (img.tagName === 'IMG') {
+                            img.src = src;
+                            img.onload = () => img.classList.add('loaded');
+                        } 
+                        // Para elementos com background-image
+                        else {
+                            img.style.backgroundImage = `url('${src}')`;
+                            img.classList.add('loaded');
+                        }
+                    } else {
+                        // Se não houver imagem, usar placeholder gradiente
+                        img.style.backgroundImage = 'linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2))';
+                        img.classList.add('loaded');
+                    }
+                    
+                    observer.unobserve(img);
+                }
+            });
+        }, {
+            rootMargin: '50px'
+        });
+
+        // Observar todas as imagens com data-src
+        document.querySelectorAll('img[data-src], [data-src]').forEach(img => {
+            imageObserver.observe(img);
+        });
+    }
+};
+
+// Analytics de Projetos (tracking opcional)
+const analytics = {
+    trackProjectClick(projectTitle, projectLink) {
+        console.log(`Projeto clicado: ${projectTitle}`);
+        // Aqui você pode adicionar Google Analytics ou Plausible
+        // gtag('event', 'project_click', { project_name: projectTitle });
+    }
+};
 
 // Inicializar aplicação
 const app = new PortfolioApp();
